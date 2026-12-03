@@ -6,6 +6,12 @@ spring:
     error:
       include-message: always
 
+  # redis repository 미사용 설정
+  data:
+    redis:
+      repositories:
+        enabled: false
+
   config:
     import: optional:file:.env[.properties]
 
