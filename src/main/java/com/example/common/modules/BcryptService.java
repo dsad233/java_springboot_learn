@@ -3,7 +3,9 @@ package com.example.common.modules;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.stereotype.Component;
 
+@Component
 @RequiredArgsConstructor
 public class BcryptService {
     private final BCryptPasswordEncoder bCryptPasswordEncoder;
