@@ -51,7 +51,9 @@ public class AuthService {
             String accessToken = this.jwtService.sign(payloadDto, Type.TokenType.ACCESS.getProp());
             String refreshToken = this.jwtService.sign(payloadDto, Type.TokenType.REFRESH.getProp());
 
-            this.redisService.set(Type.TokenType.ACCESS.getProp() + ":", refreshToken);
+            this.redisService.set(Type.PrefixType.SESSION + ":" + Type.TokenType.ACCESS.getProp() + ":" + existEmail.get().getId(), accessToken);
+            this.redisService.set(Type.PrefixType.SESSION + ":" + Type.TokenType.REFRESH.getProp() + ":" + existEmail.get().getId(), refreshToken);
+
 
             return new ObjectMapper().writeValueAsString("{" + "accessToken" + ": " + accessToken + ", refreshToken: " + refreshToken + "}");
         }
@@ -70,6 +72,9 @@ public class AuthService {
 
         String accessToken = this.jwtService.sign(payloadDto, Type.TokenType.ACCESS.getProp());
         String refreshToken = this.jwtService.sign(payloadDto, Type.TokenType.REFRESH.getProp());
+
+        this.redisService.set(Type.PrefixType.SESSION + ":" + Type.TokenType.ACCESS.getProp() + ":" + existLoginId.get().getId(), accessToken);
+        this.redisService.set(Type.PrefixType.SESSION + ":" + Type.TokenType.REFRESH.getProp() + ":" + existLoginId.get().getId(), refreshToken);
 
         return new ObjectMapper().writeValueAsString("{" + "accessToken" + ": " + accessToken + ", refreshToken: " + refreshToken + "}");
     }
