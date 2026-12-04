@@ -46,10 +46,10 @@ public class AuthService {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "패스워드가 일치하지 않습니다. 다시 시도해 주세요.");
             }
 
-            String payloadDto = new PayloadDto(existEmail.get().getName(), existEmail.get().getNickname(), existEmail.get().getLoginId(), existEmail.get().getEmail()).toString();
+            PayloadDto payloadDto = new PayloadDto(existEmail.get().getName(), existEmail.get().getNickname(), existEmail.get().getLoginId(), existEmail.get().getEmail());
 
-            String accessToken = this.jwtService.sign(payloadDto, Type.TokenType.ACCESS.getProp());
-            String refreshToken = this.jwtService.sign(payloadDto, Type.TokenType.REFRESH.getProp());
+            String accessToken = this.jwtService.sign(Type.TokenType.ACCESS.getProp(), payloadDto);
+            String refreshToken = this.jwtService.sign(Type.TokenType.REFRESH.getProp(), payloadDto);
 
             this.redisService.set(Type.PrefixType.SESSION + ":" + Type.TokenType.ACCESS.getProp() + ":" + existEmail.get().getId(), accessToken);
             this.redisService.set(Type.PrefixType.SESSION + ":" + Type.TokenType.REFRESH.getProp() + ":" + existEmail.get().getId(), refreshToken);
@@ -67,10 +67,10 @@ public class AuthService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "패스워드가 일치하지 않습니다. 다시 시도해 주세요.");
         }
 
-        String payloadDto = new PayloadDto(existLoginId.get().getName(), existLoginId.get().getNickname(), existLoginId.get().getLoginId(), existLoginId.get().getEmail()).toString();
+        PayloadDto payloadDto = new PayloadDto(existLoginId.get().getName(), existLoginId.get().getNickname(), existLoginId.get().getLoginId(), existLoginId.get().getEmail());
 
-        String accessToken = this.jwtService.sign(payloadDto, Type.TokenType.ACCESS.getProp());
-        String refreshToken = this.jwtService.sign(payloadDto, Type.TokenType.REFRESH.getProp());
+        String accessToken = this.jwtService.sign(Type.TokenType.ACCESS.getProp(), payloadDto);
+        String refreshToken = this.jwtService.sign(Type.TokenType.REFRESH.getProp(), payloadDto);
 
         this.redisService.set(Type.PrefixType.SESSION + ":" + Type.TokenType.ACCESS.getProp() + ":" + existLoginId.get().getId(), accessToken);
         this.redisService.set(Type.PrefixType.SESSION + ":" + Type.TokenType.REFRESH.getProp() + ":" + existLoginId.get().getId(), refreshToken);
