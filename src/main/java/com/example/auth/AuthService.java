@@ -1,6 +1,7 @@
 package com.example.auth;
 
 import com.example.auth.dto.request.SigninDto;
+import com.example.auth.dto.response.ResponseTokenDto;
 import com.example.common.dto.PayloadDto;
 import com.example.common.libs.entities.User;
 import com.example.common.libs.enums.Type;
@@ -12,7 +13,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
-import tools.jackson.databind.ObjectMapper;
 
 import java.util.Optional;
 
@@ -34,7 +34,7 @@ public class AuthService {
     }
 
     // 로그인
-    public String login(SigninDto signinDto) {
+    public ResponseTokenDto login(SigninDto signinDto) {
         if (signinDto.getEmail() != null) {
             Optional<User> existEmail = this.authRepository.findByEmail(signinDto.getEmail());
 
@@ -54,8 +54,7 @@ public class AuthService {
             this.redisService.set(Type.PrefixType.SESSION + ":" + Type.TokenType.ACCESS.getProp() + ":" + existEmail.get().getId(), accessToken);
             this.redisService.set(Type.PrefixType.SESSION + ":" + Type.TokenType.REFRESH.getProp() + ":" + existEmail.get().getId(), refreshToken);
 
-
-            return new ObjectMapper().writeValueAsString("{" + "accessToken" + ": " + accessToken + ", refreshToken: " + refreshToken + "}");
+            return new ResponseTokenDto(accessToken, refreshToken);
         }
 
         Optional<User> existLoginId = this.authRepository.findByLoginId(signinDto.getLoginId());
@@ -76,6 +75,6 @@ public class AuthService {
         this.redisService.set(Type.PrefixType.SESSION + ":" + Type.TokenType.ACCESS.getProp() + ":" + existLoginId.get().getId(), accessToken);
         this.redisService.set(Type.PrefixType.SESSION + ":" + Type.TokenType.REFRESH.getProp() + ":" + existLoginId.get().getId(), refreshToken);
 
-        return new ObjectMapper().writeValueAsString("{" + "accessToken" + ": " + accessToken + ", refreshToken: " + refreshToken + "}");
+        return new ResponseTokenDto(accessToken, refreshToken);
     }
 }

@@ -1,6 +1,7 @@
 package com.example.auth;
 
 import com.example.auth.dto.request.SigninDto;
+import com.example.auth.dto.response.ResponseTokenDto;
 import com.example.common.dto.ResponseDto;
 import com.example.auth.dto.request.CreateUserDto;
 import lombok.RequiredArgsConstructor;
@@ -30,7 +31,7 @@ public class AuthController {
     @PostMapping("signin")
     @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<ResponseDto> login(@RequestBody SigninDto signinDto) {
-        String login = this.authService.login(signinDto);
+        ResponseTokenDto login = this.authService.login(signinDto);
 
         ResponseDto responseDto = new ResponseDto();
         responseDto.setStatusCode(HttpStatus.CREATED.value());
