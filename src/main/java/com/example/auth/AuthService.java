@@ -77,4 +77,10 @@ public class AuthService {
 
         return new ResponseTokenDto(accessToken, refreshToken);
     }
+
+    // 로그아웃
+    public void loginOut(String id){
+        this.redisService.remove(Type.PrefixType.SESSION + ":" + Type.TokenType.ACCESS.getProp() + ":" + id);
+        this.redisService.remove(Type.PrefixType.SESSION + ":" + Type.TokenType.REFRESH.getProp() + ":" + id);
+    }
 }

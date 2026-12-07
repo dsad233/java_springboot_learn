@@ -2,6 +2,8 @@ package com.example.auth;
 
 import com.example.auth.dto.request.SigninDto;
 import com.example.auth.dto.response.ResponseTokenDto;
+import com.example.common.annotations.ReqUser;
+import com.example.common.dto.RequestUser;
 import com.example.common.dto.ResponseDto;
 import com.example.auth.dto.request.CreateUserDto;
 import lombok.RequiredArgsConstructor;
@@ -37,6 +39,18 @@ public class AuthController {
         responseDto.setStatusCode(HttpStatus.CREATED.value());
         responseDto.setMessage("success");
         responseDto.setData(login);
+        return ResponseEntity.ok().body(responseDto);
+    }
+
+    // 로그아웃
+    @PostMapping("signout")
+    @ResponseStatus(HttpStatus.OK)
+    public ResponseEntity<ResponseDto> logout(@ReqUser RequestUser requestUser) {
+        this.authService.loginOut(requestUser.getId());
+
+        ResponseDto responseDto = new ResponseDto();
+        responseDto.setStatusCode(HttpStatus.CREATED.value());
+        responseDto.setMessage("success");
         return ResponseEntity.ok().body(responseDto);
     }
 }
