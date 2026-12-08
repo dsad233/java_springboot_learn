@@ -6,6 +6,6 @@ import com.example.posts.dto.request.CreatePostDto;
 import java.util.List;
 
 public interface IPostsService {
-    void create(CreatePostDto createPostDto);
+    void create(String userId, CreatePostDto createPostDto);
     List<Post> find();
 }

@@ -17,10 +17,11 @@ import java.util.List;
 public class PostsController {
     private final IPostsService iPostsService;
 
+    // 게시글 생성
     @PostMapping("")
     @ResponseStatus(HttpStatus.CREATED)
-    public ResponseEntity<ResponseDto> create(@RequestBody CreatePostDto createPostDto) {
-        this.iPostsService.create(createPostDto);
+    public ResponseEntity<ResponseDto> create(@ReqUser RequestUser requestUser, @RequestBody CreatePostDto createPostDto) {
+        this.iPostsService.create(requestUser.getId(), createPostDto);
 
         ResponseDto responseDto = new ResponseDto();
         responseDto.setStatusCode(HttpStatus.CREATED.value());
@@ -28,6 +29,7 @@ public class PostsController {
         return ResponseEntity.status(HttpStatus.CREATED).body(responseDto);
     }
 
+    // 게시글 전체 조회
     @GetMapping("")
     @ResponseStatus(HttpStatus.OK)
     public List<Post> findAll() {
