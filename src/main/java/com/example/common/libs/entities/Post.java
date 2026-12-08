@@ -26,4 +26,8 @@ public class Post extends AbsDateTime {
 
     @Column(comment = "게시글 내용")
     private String content;
+
+    @ManyToOne
+    @JoinColumn(name = "userId", referencedColumnName = "id", nullable = false, insertable = true)
+    private User user;
 }

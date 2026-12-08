@@ -8,6 +8,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
+import java.util.List;
+
 @Getter
 @Entity
 @Table(name = "users")
@@ -35,4 +37,7 @@ public class User extends AbsDateTime {
 
     @Column(comment = "유저 패스워드")
     String password;
+
+    @OneToMany(mappedBy = "user")
+    private List<Post> posts;
 }
