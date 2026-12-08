@@ -2,16 +2,9 @@ package com.example.common.utils;
 
 
 import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
 
-import java.util.regex.Pattern;
-
-//@AllArgsConstructor
-//@NoArgsConstructor
-//@RequiredArgsConstructor
-public class Utiles {
+@AllArgsConstructor
+public final class Utiles {
     public static String constRegEx(String prop){
         if (!prop.equals("loginId") && !prop.equals("email") && !prop.equals("password")) {
             return "";
