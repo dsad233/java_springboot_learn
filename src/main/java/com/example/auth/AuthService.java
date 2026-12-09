@@ -2,6 +2,7 @@ package com.example.auth;
 
 import com.example.auth.dto.request.SigninDto;
 import com.example.auth.dto.response.ResponseTokenDto;
+import com.example.auth.interfaces.IAuthService;
 import com.example.common.dto.PayloadDto;
 import com.example.common.libs.entities.User;
 import com.example.common.libs.enums.Type;
@@ -18,7 +19,7 @@ import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
-public class AuthService {
+public class AuthService implements IAuthService {
     private final AuthRepository authRepository;
     private final BcryptService bcryptService;
     private final RedisService redisService;

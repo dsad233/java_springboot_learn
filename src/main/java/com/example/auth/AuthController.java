@@ -2,6 +2,7 @@ package com.example.auth;
 
 import com.example.auth.dto.request.SigninDto;
 import com.example.auth.dto.response.ResponseTokenDto;
+import com.example.auth.interfaces.IAuthService;
 import com.example.common.annotations.ReqUser;
 import com.example.common.dto.RequestUser;
 import com.example.common.dto.ResponseDto;
@@ -15,13 +16,13 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("auth")
 @RequiredArgsConstructor
 public class AuthController {
-    private final AuthService authService;
+    private final IAuthService iAuthService;
 
     // 회원가입
     @PostMapping("signup")
     @ResponseStatus(HttpStatus.CREATED)
     public ResponseEntity<ResponseDto> create(@RequestBody CreateUserDto createUserDto) {
-        this.authService.create(createUserDto);
+        this.iAuthService.create(createUserDto);
 
         ResponseDto responseDto = new ResponseDto();
         responseDto.setStatusCode(HttpStatus.CREATED.value());
@@ -33,7 +34,7 @@ public class AuthController {
     @PostMapping("signin")
     @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<ResponseDto> login(@RequestBody SigninDto signinDto) {
-        ResponseTokenDto login = this.authService.login(signinDto);
+        ResponseTokenDto login = this.iAuthService.login(signinDto);
 
         ResponseDto responseDto = new ResponseDto();
         responseDto.setStatusCode(HttpStatus.CREATED.value());
@@ -46,7 +47,7 @@ public class AuthController {
     @PostMapping("signout")
     @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<ResponseDto> logout(@ReqUser RequestUser requestUser) {
-        this.authService.loginOut(requestUser.getId());
+        this.iAuthService.loginOut(requestUser.getId());
 
         ResponseDto responseDto = new ResponseDto();
         responseDto.setStatusCode(HttpStatus.CREATED.value());
