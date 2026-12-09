@@ -3,9 +3,9 @@ package com.example.posts;
 import com.example.common.annotations.ReqUser;
 import com.example.common.dto.RequestUser;
 import com.example.common.dto.ResponseDto;
-import com.example.common.libs.entities.Post;
 import com.example.posts.dto.request.CreatePostDto;
 import com.example.posts.dto.request.UpdatePostDto;
+import com.example.posts.dto.response.PostfindDto;
 import com.example.posts.interfaces.IPostsService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -35,9 +35,30 @@ public class PostsController {
     // 게시글 전체 조회
     @GetMapping("")
     @ResponseStatus(HttpStatus.OK)
-    public List<Post> findAll() {
-        return this.iPostsService.find();
+    public ResponseEntity<ResponseDto> findAll() {
+        List<PostfindDto> posts = this.iPostsService.find();
+
+        ResponseDto responseDto = new ResponseDto();
+        responseDto.setStatusCode(HttpStatus.OK.value());
+        responseDto.setMessage("find all.");
+        responseDto.setData(posts);
+        return ResponseEntity.status(HttpStatus.OK).body(responseDto);
     }
+
+    // 게시글 상세 조회
+    @GetMapping("{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public ResponseEntity<ResponseDto> findOne(@PathVariable("id") String id){
+        PostfindDto post = this.iPostsService.findOne(id);
+
+        ResponseDto responseDto = new ResponseDto();
+        responseDto.setStatusCode(HttpStatus.OK.value());
+        responseDto.setMessage("find one.");
+        responseDto.setData(post);
+        return ResponseEntity.status(HttpStatus.OK).body(responseDto);
+    }
+
+
 
     // 게시글 수정
     @PatchMapping("{id}")
